@@ -3,291 +3,473 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MYTOOLS - 10 Free Online Utilities</title>
+  <title>MYTOOLS — Free Online Utilities Suite</title>
   <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #18223d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      max-width: 860px;
-      margin: 20px auto;
-      padding: 15px;
-      background: #f0f2f5;
-      color: #1f2937;
-    }
-    header {
-      text-align: center;
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
-    }
-    header h1 {
-      margin: 0 0 6px 0;
-      color: #0d6efd;
-    }
-    header p {
       margin: 0;
-      color: #4b5563;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
     }
-    .ad-box {
-      background: #e9ecef;
-      border: 1px dashed #9ca3af;
-      padding: 15px;
-      text-align: center;
-      margin: 18px 0;
-      border-radius: 10px;
-      color: #4b5563;
-      font-size: 14px;
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
     }
-    .card {
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.07);
-      margin-bottom: 18px;
+
+    /* Top Bar / Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(16, 185, 129, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
     }
-    .card h2 {
-      margin-top: 0;
-      font-size: 19px;
-      color: #0d6efd;
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
     }
-    textarea, input, select {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      box-sizing: border-box;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .badge {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 680px;
       font-size: 15px;
     }
-    .btn-row {
+
+    .search-box {
+      width: 100%;
+      max-width: 460px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 16, 32, 0.75);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    /* Ad Slot */
+    .ad-slot {
+      margin: 20px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Tools Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .tool-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tool-num {
+      font-size: 12px;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.14);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--primary);
+    }
+
+    .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 6px;
     }
+
     button {
-      background: #0d6efd;
-      color: #ffffff;
+      background: var(--primary);
+      color: #fff;
       border: none;
-      padding: 10px 15px;
-      border-radius: 8px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
+      transition: background 0.15s ease;
     }
+
     button:hover {
-      background: #0b5ed7;
+      background: var(--primary-hover);
     }
-    .result {
-      margin-top: 10px;
-      font-weight: bold;
-      color: #15803d;
-      font-size: 15px;
+
+    button.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
     }
-    footer {
-      text-align: center;
-      padding: 15px;
-      color: #6b7280;
+
+    button.secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .output {
+      min-height: 22px;
       font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="brand">⚡ MYTOOLS</div>
+        <span class="badge">10 Free Browser Tools</span>
+      </div>
+      <p>Clean, instant everyday utilities for text formatting, passwords, age, hashtags, reading time, and bill splitting — right in your browser.</p>
+      <input id="toolSearch" class="search-box" type="text" placeholder="Search a tool (e.g. password, age, hashtag, counter)..." oninput="filterTools()">
+    </section>
 
-  <header>
-    <h1>MYTOOLS - 10 Free Online Tools</h1>
-    <p>Fast, Simple & Free Daily Browser Utilities</p>
-  </header>
-
-  <div class="ad-box">
-    <!-- YAHAN APNA TOP AD CODE PASTE KAREIN -->
-    Top Ad Space
-  </div>
-
-  <!-- 1. Word & Character Counter -->
-  <div class="card">
-    <h2>1. Word & Character Counter</h2>
-    <textarea id="t1Input" rows="3" placeholder="Apna text yahan paste karein..." oninput="tool1Count()"></textarea>
-    <div class="result" id="t1Result">Words: 0 | Characters: 0</div>
-  </div>
-
-  <!-- 2. Strong Password Generator -->
-  <div class="card">
-    <h2>2. Strong Password Generator</h2>
-    <button onclick="tool2Pass()">Generate Password</button>
-    <input type="text" id="t2Output" readonly placeholder="Strong password yahan aayega...">
-  </div>
-
-  <!-- 3. Exact Age Calculator -->
-  <div class="card">
-    <h2>3. Exact Age Calculator</h2>
-    <input type="date" id="t3Dob">
-    <button onclick="tool3Age()">Calculate Age</button>
-    <div class="result" id="t3Result"></div>
-  </div>
-
-  <!-- 4. Viral Hashtag Maker -->
-  <div class="card">
-    <h2>4. Viral Hashtag Maker</h2>
-    <input type="text" id="t4Input" placeholder="Keywords likhein (jaise: ai video viral reels)">
-    <button onclick="tool4Tags()">Create Hashtags</button>
-    <input type="text" id="t4Output" readonly placeholder="#ai #video #viral #reels">
-  </div>
-
-  <!-- 5. Text Case Converter -->
-  <div class="card">
-    <h2>5. Text Case Converter</h2>
-    <textarea id="t5Input" rows="2" placeholder="Text likhein ya paste karein..."></textarea>
-    <div class="btn-row">
-      <button onclick="tool5Case('upper')">UPPERCASE</button>
-      <button onclick="tool5Case('lower')">lowercase</button>
-      <button onclick="tool5Case('title')">Title Case</button>
+    <div class="ad-slot">
+      <!-- TOP AD CODE HERE -->
+      Sponsored / Ad Space (Top)
     </div>
-    <textarea id="t5Output" rows="2" readonly placeholder="Converted text yahan aayega..."></textarea>
-  </div>
 
-  <div class="ad-box">
-    <!-- YAHAN APNA MIDDLE AD CODE PASTE KAREIN -->
-    Middle Ad Space
-  </div>
+    <main class="grid" id="toolsGrid">
+      <!-- 1 -->
+      <article class="tool-card" data-name="word character counter text length">
+        <div class="tool-head">
+          <h2 class="tool-title">Word & Character Counter</h2>
+          <span class="tool-num">#01</span>
+        </div>
+        <textarea id="t1In" rows="3" placeholder="Paste or type text..." oninput="t1Run()"></textarea>
+        <div class="output" id="t1Out">Words: 0 | Characters: 0</div>
+      </article>
 
-  <!-- 6. Reverse Text Tool -->
-  <div class="card">
-    <h2>6. Reverse Text Tool</h2>
-    <input type="text" id="t6Input" placeholder="Koi text likhein jo ulta karna ho...">
-    <button onclick="tool6Reverse()">Reverse Text</button>
-    <div class="result" id="t6Result"></div>
-  </div>
+      <!-- 2 -->
+      <article class="tool-card" data-name="strong password generator security">
+        <div class="tool-head">
+          <h2 class="tool-title">Password Generator</h2>
+          <span class="tool-num">#02</span>
+        </div>
+        <input id="t2Out" type="text" readonly placeholder="Click generate for a strong password">
+        <div class="actions">
+          <button onclick="t2Run()">Generate</button>
+          <button class="secondary" onclick="copyVal('t2Out')">Copy</button>
+        </div>
+      </article>
 
-  <!-- 7. Remove Extra Spaces -->
-  <div class="card">
-    <h2>7. Clean Extra Spaces</h2>
-    <textarea id="t7Input" rows="2" placeholder="Zyada spaces wala text yahan paste karein..."></textarea>
-    <button onclick="tool7CleanSpaces()">Clean Spaces</button>
-    <textarea id="t7Output" rows="2" readonly placeholder="Saaf text yahan aayega..."></textarea>
-  </div>
+      <!-- 3 -->
+      <article class="tool-card" data-name="age calculator birthday years">
+        <div class="tool-head">
+          <h2 class="tool-title">Age Calculator</h2>
+          <span class="tool-num">#03</span>
+        </div>
+        <input id="t3Dob" type="date">
+        <div class="actions">
+          <button onclick="t3Run()">Calculate Age</button>
+        </div>
+        <div class="output" id="t3Out"></div>
+      </article>
 
-  <!-- 8. Reading Time Calculator -->
-  <div class="card">
-    <h2>8. Reading Time Calculator</h2>
-    <textarea id="t8Input" rows="3" placeholder="Script, post ya article yahan paste karein..."></textarea>
-    <button onclick="tool8ReadTime()">Calculate Reading Time</button>
-    <div class="result" id="t8Result"></div>
-  </div>
+      <!-- 4 -->
+      <article class="tool-card" data-name="hashtag maker generator social media">
+        <div class="tool-head">
+          <h2 class="tool-title">Hashtag Generator</h2>
+          <span class="tool-num">#04</span>
+        </div>
+        <input id="t4In" type="text" placeholder="Enter keywords (e.g. ai video viral reels)">
+        <input id="t4Out" type="text" readonly placeholder="#hashtags will appear here">
+        <div class="actions">
+          <button onclick="t4Run()">Make Hashtags</button>
+          <button class="secondary" onclick="copyVal('t4Out')">Copy</button>
+        </div>
+      </article>
 
-  <!-- 9. Tip & Bill Split Calculator -->
-  <div class="card">
-    <h2>9. Tip & Bill Split Calculator</h2>
-    <input type="number" id="t9Bill" placeholder="Total bill amount (e.g. 2000)">
-    <input type="number" id="t9Tip" placeholder="Tip percentage (e.g. 10)">
-    <input type="number" id="t9People" placeholder="Kitne logon mein split karna hai? (e.g. 2)" value="1">
-    <button onclick="tool9Split()">Calculate Total</button>
-    <div class="result" id="t9Result"></div>
-  </div>
+      <!-- 5 -->
+      <article class="tool-card" data-name="case converter uppercase lowercase title">
+        <div class="tool-head">
+          <h2 class="tool-title">Text Case Converter</h2>
+          <span class="tool-num">#05</span>
+        </div>
+        <textarea id="t5In" rows="2" placeholder="Enter text to convert..."></textarea>
+        <div class="actions">
+          <button onclick="t5Run('upper')">UPPER</button>
+          <button onclick="t5Run('lower')">lower</button>
+          <button onclick="t5Run('title')">Title Case</button>
+        </div>
+        <textarea id="t5Out" rows="2" readonly placeholder="Converted output..."></textarea>
+      </article>
 
-  <!-- 10. Coin Flip Decision Maker -->
-  <div class="card">
-    <h2>10. Coin Flip Decision Maker</h2>
-    <button onclick="tool10Flip()">Flip Coin</button>
-    <div class="result" id="t10Result"></div>
-  </div>
+      <!-- 6 -->
+      <article class="tool-card" data-name="reverse text flip backwards">
+        <div class="tool-head">
+          <h2 class="tool-title">Reverse Text</h2>
+          <span class="tool-num">#06</span>
+        </div>
+        <input id="t6In" type="text" placeholder="Type text to reverse...">
+        <div class="actions">
+          <button onclick="t6Run()">Reverse</button>
+        </div>
+        <div class="output" id="t6Out"></div>
+      </article>
 
-  <div class="ad-box">
-    <!-- YAHAN APNA BOTTOM AD CODE PASTE KAREIN -->
-    Bottom Ad Space
-  </div>
+      <!-- 7 -->
+      <article class="tool-card" data-name="remove extra spaces clean text">
+        <div class="tool-head">
+          <h2 class="tool-title">Clean Extra Spaces</h2>
+          <span class="tool-num">#07</span>
+        </div>
+        <textarea id="t7In" rows="2" placeholder="Paste text with extra spaces..."></textarea>
+        <textarea id="t7Out" rows="2" readonly placeholder="Cleaned text..."></textarea>
+        <div class="actions">
+          <button onclick="t7Run()">Clean Spaces</button>
+          <button class="secondary" onclick="copyVal('t7Out')">Copy</button>
+        </div>
+      </article>
 
-  <footer>
-    MYTOOLS — Built on GitHub Pages
-  </footer>
+      <!-- 8 -->
+      <article class="tool-card" data-name="reading time minutes words article script">
+        <div class="tool-head">
+          <h2 class="tool-title">Reading Time Calculator</h2>
+          <span class="tool-num">#08</span>
+        </div>
+        <textarea id="t8In" rows="3" placeholder="Paste script or article..."></textarea>
+        <div class="actions">
+          <button onclick="t8Run()">Estimate Time</button>
+        </div>
+        <div class="output" id="t8Out"></div>
+      </article>
+
+      <!-- 9 -->
+      <article class="tool-card" data-name="tip calculator bill split share">
+        <div class="tool-head">
+          <h2 class="tool-title">Tip & Bill Splitter</h2>
+          <span class="tool-num">#09</span>
+        </div>
+        <input id="t9Bill" type="number" placeholder="Bill amount (e.g. 2000)">
+        <input id="t9Tip" type="number" placeholder="Tip % (e.g. 10)">
+        <input id="t9People" type="number" placeholder="People count (default 1)" value="1">
+        <div class="actions">
+          <button onclick="t9Run()">Calculate</button>
+        </div>
+        <div class="output" id="t9Out"></div>
+      </article>
+
+      <!-- 10 -->
+      <article class="tool-card" data-name="coin flip heads tails random decision">
+        <div class="tool-head">
+          <h2 class="tool-title">Coin Flip</h2>
+          <span class="tool-num">#10</span>
+        </div>
+        <div class="actions">
+          <button onclick="t10Run()">Flip Coin</button>
+        </div>
+        <div class="output" id="t10Out"></div>
+      </article>
+    </main>
+
+    <div class="ad-slot">
+      <!-- BOTTOM AD CODE HERE -->
+      Sponsored / Ad Space (Bottom)
+    </div>
+
+    <footer>
+      MYTOOLS — Hosted on GitHub Pages
+    </footer>
+  </div>
 
   <script>
-    function tool1Count() {
-      const text = document.getElementById("t1Input").value;
-      const words = text.trim().split(/\s+/).filter(w => w.length > 0);
-      document.getElementById("t1Result").innerText =
-        "Words: " + words.length + " | Characters: " + text.length;
+    function filterTools() {
+      const q = document.getElementById("toolSearch").value.toLowerCase().trim();
+      document.querySelectorAll(".tool-card").forEach(card => {
+        const hay = (card.innerText + " " + (card.dataset.name || "")).toLowerCase();
+        card.style.display = hay.includes(q) ? "flex" : "none";
+      });
     }
 
-    function tool2Pass() {
+    function copyVal(id) {
+      const el = document.getElementById(id);
+      if (!el || !el.value) return;
+      navigator.clipboard?.writeText(el.value);
+    }
+
+    function t1Run() {
+      const v = document.getElementById("t1In").value;
+      const w = v.trim().split(/\s+/).filter(Boolean).length;
+      document.getElementById("t1Out").innerText = `Words: ${w} | Characters: ${v.length}`;
+    }
+
+    function t2Run() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789@#$%&*!";
-      let pass = "";
-      for (let i = 0; i < 14; i++) {
-        pass += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      document.getElementById("t2Output").value = pass;
+      let out = "";
+      for (let i = 0; i < 16; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById("t2Out").value = out;
     }
 
-    function tool3Age() {
-      const dobVal = document.getElementById("t3Dob").value;
-      if (!dobVal) return;
-      const dob = new Date(dobVal);
-      const today = new Date();
-      let years = today.getFullYear() - dob.getFullYear();
-      const m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
-        years--;
-      }
-      document.getElementById("t3Result").innerText = "Age: " + years + " Years";
+    function t3Run() {
+      const val = document.getElementById("t3Dob").value;
+      if (!val) return;
+      const dob = new Date(val), now = new Date();
+      let yrs = now.getFullYear() - dob.getFullYear();
+      const m = now.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) yrs--;
+      document.getElementById("t3Out").innerText = `Age: ${yrs} years`;
     }
 
-    function tool4Tags() {
-      const raw = document.getElementById("t4Input").value.trim();
+    function t4Run() {
+      const raw = document.getElementById("t4In").value.trim();
       if (!raw) return;
       const tags = raw.split(/\s+/)
-        .map(word => "#" + word.replace(/[^a-zA-Z0-9]/g, ""))
-        .filter(tag => tag.length > 1)
+        .map(x => "#" + x.replace(/[^a-zA-Z0-9]/g, ""))
+        .filter(x => x.length > 1)
         .join(" ");
-      document.getElementById("t4Output").value = tags;
+      document.getElementById("t4Out").value = tags;
     }
 
-    function tool5Case(mode) {
-      const text = document.getElementById("t5Input").value;
-      let out = text;
-      if (mode === "upper") out = text.toUpperCase();
-      if (mode === "lower") out = text.toLowerCase();
-      if (mode === "title") {
-        out = text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
-      }
-      document.getElementById("t5Output").value = out;
+    function t5Run(mode) {
+      const v = document.getElementById("t5In").value;
+      let out = v;
+      if (mode === "upper") out = v.toUpperCase();
+      if (mode === "lower") out = v.toLowerCase();
+      if (mode === "title") out = v.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      document.getElementById("t5Out").value = out;
     }
 
-    function tool6Reverse() {
-      const text = document.getElementById("t6Input").value;
-      const rev = text.split("").reverse().join("");
-      document.getElementById("t6Result").innerText = rev;
+    function t6Run() {
+      const v = document.getElementById("t6In").value;
+      document.getElementById("t6Out").innerText = v.split("").reverse().join("");
     }
 
-    function tool7CleanSpaces() {
-      const text = document.getElementById("t7Input").value;
-      const cleaned = text.replace(/\s+/g, " ").trim();
-      document.getElementById("t7Output").value = cleaned;
+    function t7Run() {
+      const v = document.getElementById("t7In").value;
+      document.getElementById("t7Out").value = v.replace(/\s+/g, " ").trim();
     }
 
-    function tool8ReadTime() {
-      const text = document.getElementById("t8Input").value.trim();
-      if (!text) return;
-      const words = text.split(/\s+/).length;
-      const minutes = Math.max(1, Math.ceil(words / 200));
-      document.getElementById("t8Result").innerText =
-        "Words: " + words + " | Estimated Reading Time: ~" + minutes + " min";
+    function t8Run() {
+      const v = document.getElementById("t8In").value.trim();
+      if (!v) return;
+      const words = v.split(/\s+/).length;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      document.getElementById("t8Out").innerText = `${words} words (~${mins} min read)`;
     }
 
-    function tool9Split() {
+    function t9Run() {
       const bill = parseFloat(document.getElementById("t9Bill").value) || 0;
-      const tipPct = parseFloat(document.getElementById("t9Tip").value) || 0;
-      const people = Math.max(1, parseInt(document.getElementById("t9People").value) || 1);
-      const tipAmt = bill * (tipPct / 100);
-      const total = bill + tipAmt;
-      const perPerson = total / people;
-      document.getElementById("t9Result").innerText =
-        "Total: " + total.toFixed(2) + " | Per Person: " + perPerson.toFixed(2);
+      const tip = parseFloat(document.getElementById("t9Tip").value) || 0;
+      const ppl = Math.max(1, parseInt(document.getElementById("t9People").value) || 1);
+      const total = bill + (bill * tip / 100);
+      document.getElementById("t9Out").innerText = `Total: ${total.toFixed(2)} | Per Person: ${(total / ppl).toFixed(2)}`;
     }
 
-    function tool10Flip() {
-      const res = Math.random() < 0.5 ? "Heads" : "Tails";
-      document.getElementById("t10Result").innerText = "Result: " + res;
+    function t10Run() {
+      document.getElementById("t10Out").innerText = Math.random() < 0.5 ? "Heads" : "Tails";
     }
   </script>
 </body>
